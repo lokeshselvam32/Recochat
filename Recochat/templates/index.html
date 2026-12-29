@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Recochat</title>
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2310a37f'/%3E%3Cpath d='M32 13L36.8 27.2L51 32L36.8 36.8L32 51L27.2 36.8L13 32L27.2 27.2Z' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}?v=15" />
+</head>
+
+<body>
+  <div id="app-shell" class="app-shell">
+    <!-- Mobile Drawer Backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Left Collapsible Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Chat navigation">
+      <div class="sidebar-top">
+        <div class="sidebar-header">
+          <div class="brand-pill">
+            <span class="brand-sparkle" aria-hidden="true">✦</span>
+            <span class="brand-title">Recochat</span>
+          </div>
+          <button id="sidebar-collapse-btn" class="icon-btn" type="button" title="Collapse sidebar"
+            aria-label="Collapse sidebar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="3" />
+              <line x1="9" y1="3" x2="9" y2="21" />
+            </svg>
+          </button>
+        </div>
+
+        <button id="new-chat-btn" class="new-chat-btn" type="button">
+          <span class="plus-glyph" aria-hidden="true">＋</span>
+          <span>New chat</span>
+        </button>
+
+        <div class="sidebar-search">
+          <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input id="chat-search-input" type="search" placeholder="Search previous chats..."
+            aria-label="Search previous chats" autocomplete="off" />
+        </div>
+      </div>
+
+      <div class="sidebar-chats-wrap">
+        <div class="sidebar-section-header">PREVIOUS CHATS</div>
+        <ul id="chat-history-list" class="chat-history-list" aria-label="Previous chats"></ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-card">
+          <div id="user-avatar" class="user-avatar" aria-hidden="true">G</div>
+          <div class="user-meta">
+            <div id="user-name" class="user-name">Guest</div>
+            <div id="user-status" class="user-status">Guest / Optional sign in</div>
+          </div>
+          <div class="user-actions">
+            <button id="settings-btn" class="icon-btn small" type="button" title="Settings & Info"
+              aria-label="Settings and Info">⚙️</button>
+            <button id="theme-toggle-btn" class="icon-btn small" type="button" title="Toggle theme"
+              aria-label="Toggle theme">🌙</button>
+            <button id="footer-auth-btn" class="icon-btn small" type="button" title="Log in"
+              aria-label="Log in or log out">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+                <polyline points="10 17 15 12 10 7" />
+                <line x1="15" y1="12" x2="3" y2="12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="sidebar-reopen-btn" class="icon-btn reopen-btn" type="button" title="Open sidebar"
+            aria-label="Open sidebar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="3" />
+              <line x1="9" y1="3" x2="9" y2="21" />
+            </svg>
+          </button>
+          <span class="topbar-badge">Recochat</span>
+        </div>
+
+        <div class="topbar-right">
+          <button id="topbar-admin-btn" class="pill-btn danger-outline hidden" type="button" title="Admin Dashboard"
+            aria-label="Open Admin Dashboard">
+            <span aria-hidden="true">🛡️</span>
+            <span>Admin</span>
+          </button>
+          <button id="analyst-open-btn" class="pill-btn" type="button" title="Analyst Workspace"
+            aria-label="Open Analyst Workspace">
+            <span aria-hidden="true">🔬</span>
+            <span>Analyst</span>
+          </button>
+          <button id="topbar-login-btn" class="pill-btn" type="button">Log in</button>
+          <button id="topbar-signup-btn" class="pill-btn primary" type="button">Sign up</button>
+          <button id="topbar-logout-btn" class="pill-btn hidden" type="button">Log out</button>
+        </div>
+      </header>
+
+      <!-- Scrollable Center Stage -->
+      <section id="center-stage" class="center-stage">
+        <div class="stage-inner">
+          <!-- Empty State -->
+          <div id="empty-state" class="empty-state">
+            <div class="orbital-logo" aria-hidden="true">
+              <div class="orbital-box">
+                <span class="orbital-sparkle">✦</span>
+              </div>
+            </div>
+            <h1 id="empty-heading" class="empty-heading">Recochat</h1>
+          </div>
+
+          <!-- Chat Stream -->
+          <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
+
+          <!-- Typing Indicator -->
+          <div id="typing-indicator" class="msg-row assistant hidden" aria-label="Recochat is thinking">
+            <div class="assistant-avatar" aria-hidden="true">✦</div>
+            <div class="typing-dots">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Composer -->
+      <footer class="composer-region">
+        <div class="composer-container">
+          <div id="status-toast" class="status-toast hidden" role="status"></div>
+
+          <div id="composer-card" class="composer-card">
+            <div id="attachment-chips" class="attachment-chips hidden"></div>
+
+            <div class="composer-row">
+              <div class="attach-menu-wrap">
+                <button id="attach-menu-btn" class="attach-plus-btn" type="button" title="Add files or folder"
+                  aria-label="Add files or folder" aria-expanded="false">＋</button>
+                <div id="attach-popup" class="attach-popup hidden" role="menu">
+                  <button id="upload-files-action" class="attach-option" type="button" role="menuitem">
+                    <span aria-hidden="true">📄</span>
+                    <span>Upload files</span>
+                  </button>
+                  <button id="upload-folder-action" class="attach-option" type="button" role="menuitem">
+                    <span aria-hidden="true">📁</span>
+                    <span>Upload folder</span>
+                  </button>
+                </div>
+                <input id="file-upload-input" type="file" multiple hidden />
+                <input id="folder-upload-input" type="file" webkitdirectory directory multiple hidden />
+              </div>
+
+              <textarea id="composer-input" class="composer-input" rows="1" placeholder="Ask Recochat"
+                aria-label="Ask Recochat"></textarea>
+
+              <button id="discover-papers-btn" class="discover-pill-btn" type="button"
+                title="Discover and map scholarly papers">
+                <span aria-hidden="true">🔍</span>
+                <span>Discover Papers</span>
+              </button>
+
+              <button id="voice-btn" class="voice-btn" type="button" title="Voice message"
+                aria-label="Record voice message" aria-pressed="false">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                  <line x1="12" y1="19" x2="12" y2="23" />
+                  <line x1="8" y1="23" x2="16" y2="23" />
+                </svg>
+              </button>
+
+              <button id="send-btn" class="send-btn" type="button" title="Send message" aria-label="Send message">
+                ↑
+              </button>
+            </div>
+          </div>
+
+          <div class="composer-hint">Recochat can make mistakes</div>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Optional Login / Sign Up Modal -->
+  <div id="auth-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h2 id="auth-modal-title" class="modal-title">Log in to Recochat</h2>
+        <button class="icon-btn modal-close" type="button" data-close-modal="auth-modal" aria-label="Close">✕</button>
+      </div>
+      <form id="auth-form" class="modal-body form-stack">
+        <div id="auth-name-field" class="form-field hidden">
+          <label for="auth-name-input">Name</label>
+          <input id="auth-name-input" type="text" placeholder="Your name" autocomplete="name" />
+        </div>
+        <div class="form-field">
+          <label for="auth-email-input">Email or Username</label>
+          <input id="auth-email-input" type="text" placeholder="you@example.com or ADMIN" required
+            autocomplete="username" />
+        </div>
+        <div class="form-field">
+          <label for="auth-password-input">Password</label>
+          <input id="auth-password-input" type="password" placeholder="••••••••" required
+            autocomplete="current-password" />
+        </div>
+        <div id="auth-error" class="form-error hidden"></div>
+        <button id="auth-submit-btn" class="primary-submit-btn" type="submit">Log in</button>
+        <div class="auth-switch-row">
+          <span id="auth-switch-text">Don't have an account?</span>
+          <button id="auth-switch-btn" class="link-btn" type="button">Sign up</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Chat Confirmation Modal -->
+  <div id="delete-confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true"
+    aria-labelledby="delete-confirm-title">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h2 id="delete-confirm-title" class="modal-title">Delete chat?</h2>
+        <button class="icon-btn modal-close" type="button" data-close-modal="delete-confirm-modal"
+          aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body form-stack">
+        <p id="delete-confirm-message" class="confirm-message">Are you sure you want to delete this chat from your history? This cannot be undone.</p>
+        <div class="confirm-actions">
+          <button id="delete-cancel-btn" class="pill-btn" type="button">Cancel</button>
+          <button id="delete-confirm-btn" class="pill-btn danger-btn" type="button">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Logout Confirmation Modal -->
+  <div id="logout-confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true"
+    aria-labelledby="logout-confirm-title">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h2 id="logout-confirm-title" class="modal-title">Log out?</h2>
+        <button class="icon-btn modal-close" type="button" data-close-modal="logout-confirm-modal"
+          aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body form-stack">
+        <p class="confirm-message">Are you sure you want to log out of your Recochat account?</p>
+        <div class="confirm-actions">
+          <button id="logout-cancel-btn" class="pill-btn" type="button">Cancel</button>
+          <button id="logout-confirm-btn" class="pill-btn danger-btn" type="button">Log out</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings & Info Modal -->
+  <div id="settings-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true"
+    aria-labelledby="settings-modal-title">
+    <div class="modal-card modal-md">
+      <div class="modal-header">
+        <h2 id="settings-modal-title" class="modal-title">Settings &amp; Info</h2>
+        <button class="icon-btn modal-close" type="button" data-close-modal="settings-modal"
+          aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body settings-stack">
+        <div class="settings-section">
+          <div class="settings-label">User Profile</div>
+          <div class="profile-summary-card">
+            <div id="settings-avatar" class="user-avatar">G</div>
+            <div>
+              <div id="settings-profile-name" class="profile-name">Guest</div>
+              <div id="settings-profile-email" class="profile-email">Not signed in</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <div class="settings-label">Daily Usage</div>
+          <div class="usage-row">
+            <span>Messages sent today</span>
+            <strong id="daily-usage-count">0</strong>
+          </div>
+          <div class="usage-bar-track">
+            <div id="daily-usage-bar" class="usage-bar-fill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <div class="settings-label">Project Info</div>
+          <div class="info-grid">
+            <div><span>Version</span><strong>Recochat v2.0</strong></div>
+            <div><span>Tech Stack</span><strong>Flask · Python · Vanilla JS</strong></div>
+            <div><span>Creator</span><strong>Recochat Research Studio</strong></div>
+          </div>
+        </div>
+
+        <div id="feedback-section" class="settings-section">
+          <div class="settings-label">Feedback</div>
+          <div class="feedback-bar">
+            <input id="feedback-input" type="text" placeholder="Share quick feedback about Recochat..." />
+            <button id="feedback-send-btn" class="pill-btn" type="button">Send</button>
+          </div>
+          <div id="feedback-status" class="helper-note hidden"></div>
+        </div>
+
+        <div id="admin-panel-section" class="settings-section hidden">
+          <button id="admin-panel-btn" class="pill-btn danger-outline" type="button">🛡️ Open Admin Dashboard</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard Modal -->
+  <div id="admin-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true"
+    aria-labelledby="admin-modal-title">
+    <div class="modal-card modal-analyst">
+      <div class="modal-header">
+        <div class="analyst-title-group">
+          <h2 id="admin-modal-title" class="modal-title">🛡️ Admin Dashboard</h2>
+          <span id="admin-db-pill" class="status-pill">Recochat.db</span>
+        </div>
+        <button class="icon-btn modal-close" type="button" data-close-modal="admin-modal" aria-label="Close">✕</button>
+      </div>
+      <div id="admin-panel-details" class="modal-body settings-stack">
+        <div class="muted-placeholder">Loading dashboard...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Analyst Workspace Modal (860px wide) -->
+  <div id="analyst-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true"
+    aria-labelledby="analyst-modal-title">
+    <div class="modal-card modal-analyst">
+      <div class="modal-header">
+        <div class="analyst-title-group">
+          <h2 id="analyst-modal-title" class="modal-title">🔬 Recochat Analyst Workspace</h2>
+          <span id="analyst-status-pill" class="status-pill">0 papers · Ready</span>
+        </div>
+        <button class="icon-btn modal-close" type="button" data-close-modal="analyst-modal"
+          aria-label="Close">✕</button>
+      </div>
+
+      <div class="analyst-tabs" role="tablist">
+        <button class="analyst-tab active" type="button" data-tab="dashboard" role="tab">Dashboard</button>
+        <button class="analyst-tab" type="button" data-tab="objectives" role="tab">Topic &amp; Objectives</button>
+        <button class="analyst-tab" type="button" data-tab="discovery" role="tab">Paper Discovery</button>
+        <button class="analyst-tab" type="button" data-tab="compare" role="tab">Comparative Analysis</button>
+        <button class="analyst-tab" type="button" data-tab="gaps" role="tab">Research Gaps</button>
+        <button class="analyst-tab" type="button" data-tab="analytics" role="tab">Research Analytics</button>
+        <button class="analyst-tab" type="button" data-tab="report" role="tab">Report</button>
+      </div>
+
+      <div class="modal-body analyst-body">
+        <!-- Tab 1: Dashboard -->
+        <div id="tab-dashboard" class="analyst-panel active">
+          <div class="dash-cards">
+            <div class="dash-stat-card">
+              <span>Collected Papers</span>
+              <strong id="dash-collected-count">0</strong>
+            </div>
+            <div class="dash-stat-card">
+              <span>Selected for Synthesis</span>
+              <strong id="dash-selected-count">0</strong>
+            </div>
+            <div class="dash-stat-card">
+              <span>Identified Gaps</span>
+              <strong id="dash-gaps-count">0</strong>
+            </div>
+          </div>
+          <div class="workflow-diagram-card">
+            <div class="workflow-diagram-title">Research Pipeline Diagram</div>
+            <div class="workflow-diagram-steps">
+              <span class="wf-node">1. Topic &amp; Objectives</span>
+              <span class="wf-arrow">→</span>
+              <span class="wf-node">2. Paper Discovery</span>
+              <span class="wf-arrow">→</span>
+              <span class="wf-node">3. Comparative Analysis</span>
+              <span class="wf-arrow">→</span>
+              <span class="wf-node">4. Research Gaps</span>
+              <span class="wf-arrow">→</span>
+              <span class="wf-node">5. Research Analytics</span>
+              <span class="wf-arrow">→</span>
+              <span class="wf-node accent">6. 30–50p Research Paper</span>
+            </div>
+          </div>
+          <div class="dash-quickstart">
+            <h3>Research Workflow</h3>
+            <p>Run each stage or jump directly to export your complete 30–50 page academic research paper with graphs, diagrams, and APA 7 citations.</p>
+            <div class="dash-actions">
+              <button class="pill-btn primary" type="button" data-jump-tab="objectives">Start Topic Framing</button>
+              <button class="pill-btn" type="button" data-jump-tab="discovery">Discover Papers</button>
+              <button id="dl-dashboard-pdf-btn" class="pill-btn" type="button">📄 Dashboard PDF</button>
+              <button id="dl-overall-dash-btn" class="pill-btn primary" type="button">📚 Overall Paper (30–50p PDF)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Topic & Objectives -->
+        <div id="tab-objectives" class="analyst-panel">
+          <div class="analyst-toolbar">
+            <input id="analyst-topic-input" type="text"
+              placeholder="Enter research topic (e.g. Multi-agent LLM literature mapping)..." />
+            <button id="run-objectives-btn" class="pill-btn primary" type="button">Generate Framing</button>
+            <button id="copy-topic-btn" class="pill-btn hidden" type="button">📋 Copy Text</button>
+            <button id="dl-topic-pdf-btn" class="pill-btn" type="button">📄 Download PDF</button>
+          </div>
+          <div id="objectives-output" class="analyst-output-box">
+            <p class="muted-placeholder">Enter a research topic to generate a problem statement, objectives, and
+              research questions.</p>
+          </div>
+        </div>
+
+        <!-- Tab 3: Paper Discovery -->
+        <div id="tab-discovery" class="analyst-panel">
+          <div class="analyst-toolbar">
+            <input id="discovery-query-input" type="text"
+              placeholder="Search OpenAlex, Crossref, Semantic Scholar & arXiv..." />
+            <button id="run-discovery-btn" class="pill-btn primary" type="button">Search Papers</button>
+            <button id="select-top-papers-btn" class="pill-btn" type="button">Select Top 10</button>
+            <button id="copy-discovery-btn" class="pill-btn hidden" type="button">📋 Copy Text</button>
+            <button id="dl-discovery-pdf-btn" class="pill-btn" type="button">📄 Download PDF</button>
+          </div>
+          <div id="discovery-chart-box" class="mini-graph-box hidden"></div>
+          <div id="discovery-list" class="discovery-list">
+            <p class="muted-placeholder">Search for a topic to collect and select papers for synthesis.</p>
+          </div>
+        </div>
+
+        <!-- Tab 4: Comparative Analysis -->
+        <div id="tab-compare" class="analyst-panel">
+          <div class="analyst-toolbar">
+            <span class="toolbar-note">Synthesize and compare selected papers across themes, methods, and datasets.</span>
+            <button id="run-compare-btn" class="pill-btn primary" type="button">Run Comparative Analysis</button>
+            <button id="copy-comparative-btn" class="pill-btn hidden" type="button">📋 Copy Text</button>
+            <button id="dl-comparative-pdf-btn" class="pill-btn" type="button">📄 Download PDF</button>
+          </div>
+          <div id="compare-output" class="analyst-output-box">
+            <p class="muted-placeholder">Select papers in Paper Discovery, then click Run Comparative Analysis.</p>
+          </div>
+        </div>
+
+        <!-- Tab 5: Research Gaps -->
+        <div id="tab-gaps" class="analyst-panel">
+          <div class="analyst-toolbar">
+            <span class="toolbar-note">Candidate research gaps grounded in the selected corpus.</span>
+            <button id="copy-gaps-btn" class="pill-btn hidden" type="button">📋 Copy Text</button>
+            <button id="dl-gaps-pdf-btn" class="pill-btn" type="button">📄 Download PDF</button>
+          </div>
+          <div id="gaps-output" class="analyst-output-box">
+            <p class="muted-placeholder">Run Paper Discovery + Comparative Analysis (or Discover Papers from chat) to surface
+              candidate research gaps.</p>
+          </div>
+        </div>
+
+        <!-- Tab 6: Research Analytics -->
+        <div id="tab-analytics" class="analyst-panel">
+          <div class="analyst-toolbar">
+            <span class="toolbar-note">Publication trends, methodologies, domains, and algorithm frequency graphs.</span>
+            <button id="run-analytics-btn" class="pill-btn primary" type="button">Compute Analytics</button>
+            <button id="copy-analytics-btn" class="pill-btn hidden" type="button">📋 Copy Text</button>
+            <button id="dl-analytics-pdf-btn" class="pill-btn" type="button">📄 Download PDF</button>
+          </div>
+          <div id="analytics-chart-box" class="analytics-chart-box">
+            <p class="muted-placeholder">Collect papers and click Compute Analytics to render charts and statistics.
+            </p>
+          </div>
+        </div>
+
+        <!-- Tab 7: Report -->
+        <div id="tab-report" class="analyst-panel">
+          <div class="analyst-toolbar">
+            <span class="toolbar-note">Export the full research paper or copy the formatted report text.</span>
+            <button id="copy-report-btn" class="pill-btn hidden" type="button">📋 Copy Text</button>
+          </div>
+          <div class="report-export-grid">
+            <button id="export-pdf-btn" class="export-card-btn" type="button">
+              <strong>📚 Overall Research Paper (30–50 Pages PDF)</strong>
+              <span>Complete paper with workflow diagram, vector charts, per-paper profiles &amp; APA 7 citations</span>
+            </button>
+            <button id="export-docx-btn" class="export-card-btn" type="button">
+              <strong>📝 Word Document (.docx)</strong>
+              <span>Editable academic synthesis manuscript</span>
+            </button>
+            <button id="export-csv-btn" class="export-card-btn" type="button">
+              <strong>📊 Corpus Table (.csv)</strong>
+              <span>Structured metadata &amp; abstracts</span>
+            </button>
+            <button id="export-summary-pdf-btn" class="export-card-btn" type="button">
+              <strong>⬇️ Summary PDF (.pdf)</strong>
+              <span>Quick PDF snapshot of your synthesis</span>
+            </button>
+          </div>
+          <div id="report-status" class="helper-note hidden"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}?v=16"></script>
+</body>
+
+</html>
